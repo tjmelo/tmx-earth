@@ -35,9 +35,9 @@ Single frontend project: application code in `src/`, component tests in `src/com
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 [P] Add unit tests for country-name normalization and contains filtering in `src/utils/countrySearch.spec.ts` (cover case, accents, empty term, no match)
-- [ ] T004 Implement `normalizeCountryName` and `filterCountryNames` in `src/utils/countrySearch.ts` so T003 passes
-- [ ] T005 [P] Add autocomplete field, suggestion panel, option, clear-action, and no-results styles using existing tokens in `src/styles/shadowStyles.ts`, mirrored in `src/styles/global.scss`
+- [X] T003 [P] Add unit tests for country-name normalization and contains filtering in `src/utils/countrySearch.spec.ts` (cover case, accents, empty term, no match)
+- [X] T004 Implement `normalizeCountryName` and `filterCountryNames` in `src/utils/countrySearch.ts` so T003 passes
+- [X] T005 [P] Add autocomplete field, suggestion panel, option, clear-action, and no-results styles using existing tokens in `src/styles/shadowStyles.ts`, mirrored in `src/styles/global.scss`
 
 **Checkpoint**: Filtering helper and shared styles are ready; story work can begin.
 

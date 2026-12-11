@@ -125,6 +125,111 @@ input:focus-visible {
   background: #fff;
 }
 
+.country-autocomplete {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.country-autocomplete-field {
+  position: relative;
+}
+
+.country-autocomplete-input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.875rem 3rem 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 4%);
+  color: var(--text);
+  font-size: 1rem;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+.country-autocomplete-input::placeholder {
+  color: var(--m3-on-surface-variant);
+}
+
+.country-autocomplete-input:focus {
+  outline: none;
+  border-color: #7b4ee7;
+  box-shadow: 0 0 0 3px rgb(123 78 231 / 18%);
+}
+
+.country-autocomplete-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.country-autocomplete-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--m3-on-surface-variant);
+  font-size: 1.1rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.country-autocomplete-clear:hover {
+  background: var(--surface-variant);
+  color: var(--text);
+}
+
+.country-autocomplete-listbox {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.35rem;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: 0 12px 28px var(--m3-shadow);
+}
+
+.country-autocomplete-option {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.country-autocomplete-option:hover,
+.country-autocomplete-option.is-active {
+  background: var(--m3-primary-container);
+  color: var(--m3-primary);
+}
+
+.country-autocomplete-option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.country-autocomplete-no-results {
+  padding: 0.9rem 0.85rem;
+  color: var(--m3-on-surface-variant);
+  font-size: 0.95rem;
+}
+
 .country-details-content {
   display: flex;
   flex-direction: column;
