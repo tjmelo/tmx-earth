@@ -9,12 +9,12 @@ LABEL description="Simple project to search for information in any country. Look
 
 WORKDIR /${TMX_PATH}
 
-COPY package*.json .
+COPY package.json yarn.lock ./
 
-RUN npm i
+RUN corepack enable && yarn install --frozen-lockfile
 
 COPY . .
 
 EXPOSE 3000
 
-CMD [ "npm", "start" ]
+CMD [ "yarn", "start" ]

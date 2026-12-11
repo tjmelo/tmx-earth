@@ -45,15 +45,15 @@
 
 ```bash
 # Development
-npm start              # Start dev server (http://localhost:8080)
-npm test               # Run tests with coverage
-npm run build          # Production build
-npm run serve          # Serve production build locally
-npm run stylelint      # Check SCSS syntax
+yarn start             # Start dev server (http://localhost:8080)
+yarn test              # Run tests with coverage
+yarn build             # Production build
+yarn serve             # Serve production build locally
+yarn stylelint         # Check SCSS syntax
 
 # Deployment
-npm run predeploy      # Build before deploy
-npm run deploy         # Deploy to GitHub Pages
+yarn predeploy         # Build before deploy
+yarn deploy            # Deploy to GitHub Pages
 
 # Git
 git checkout -b feature/name   # Create feature branch
@@ -482,9 +482,9 @@ await user.type(screen.getByRole('textbox'), 'Brazil')
 ## 🚢 Deployment Checklist
 
 - [ ] `tsc --noEmit` passes
-- [ ] `npm test` passes (>80% coverage)
+- [ ] `yarn test` passes (>80% coverage)
 - [ ] No console errors/warnings
-- [ ] Build succeeds: `npm run build`
+- [ ] Build succeeds: `yarn build`
 - [ ] No accessibility issues
 - [ ] Performance acceptable
 - [ ] Git commits are clean
@@ -498,18 +498,18 @@ await user.type(screen.getByRole('textbox'), 'Brazil')
 ### Build Fails
 ```bash
 # Clear cache and reinstall
-rm -rf node_modules package-lock.json
-npm install
-npm run build
+rm -rf node_modules yarn.lock
+yarn install
+yarn build
 ```
 
 ### Tests Failing
 ```bash
 # Run with verbose output
-npm test -- --verbose
+yarn test -- --verbose
 
 # Update snapshots if intentional
-npm test -- -u
+yarn test -- -u
 ```
 
 ### TypeScript Errors
@@ -518,13 +518,13 @@ npm test -- -u
 tsc --noEmit
 
 # Fix if possible
-npm install --save-dev typescript@latest
+yarn add --dev typescript@latest
 ```
 
 ### Hot Module Replacement Not Working
 ```bash
 # Restart dev server
-npm start
+yarn start
 ```
 
 ---
@@ -583,8 +583,8 @@ npm start
 
 **Tools:**
 - TypeScript Compiler: `tsc`
-- ESLint: `npm run lint`
-- Stylelint: `npm run stylelint`
+- ESLint: `yarn eslint`
+- Stylelint: `yarn stylelint`
 
 ---
 

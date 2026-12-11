@@ -3,20 +3,20 @@
 ## Prerequisites
 
 - Node.js 18+ recommended
-- npm
+- Yarn (Corepack enabled)
 
 ## Steps
 
 1. Install dependencies
 
 ```bash
-npm install
+yarn install
 ```
 
 2. Start the development server
 
 ```bash
-npm run start
+yarn start
 ```
 
 3. Validate the country list experience
@@ -32,7 +32,7 @@ npm run start
 5. Run the relevant tests
 
 ```bash
-npm test -- --watchAll=false
+yarn test
 ```
 
 ## Expected outcomes

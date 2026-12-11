@@ -2,14 +2,14 @@
 
 ## Prerequisites
 
-- Node.js and npm installed
-- Repository dependencies installed with `npm install`
+- Node.js and Yarn (Corepack enabled)
+- Repository dependencies installed with `yarn install`
 
 ## Setup
 
 ```bash
 cd /home/thiago/Documents/projects/tmx-earth
-npm install
+yarn install
 ```
 
 ## Validate the design refresh
@@ -17,7 +17,7 @@ npm install
 1. Start the app locally (development):
 
 ```bash
-npm start
+yarn start
 ```
 
 2. Smoke-check the running site in a browser:
@@ -47,12 +47,12 @@ npm start
 7. Automated verification (run locally):
 
 ```bash
-npm test -- --watchAll=false
-npm run build
+yarn test
+yarn build
 ```
 
 8. Post-build checks:
-   - Serve the production build (`npm run serve`) and repeat steps 2–6 against the production bundle.
+   - Serve the production build (`yarn serve`) and repeat steps 2–6 against the production bundle.
    - Ensure the production build does not introduce new visual regressions or console errors.
 
 9. Record results:

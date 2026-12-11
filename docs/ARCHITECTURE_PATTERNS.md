@@ -511,8 +511,8 @@ src/
 ### Before Merging
 
 - [ ] TypeScript passes (`tsc --noEmit`)
-- [ ] ESLint passes (`npm run lint` if configured)
-- [ ] Tests pass with >80% coverage (`npm test`)
+- [ ] ESLint passes (`yarn lint` if configured)
+- [ ] Tests pass with >80% coverage (`yarn test`)
 - [ ] No console errors/warnings
 - [ ] Performance acceptable
 - [ ] Accessibility audit passed

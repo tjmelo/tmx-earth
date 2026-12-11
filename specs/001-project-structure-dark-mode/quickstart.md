@@ -2,27 +2,23 @@
 
 Prerequisites:
 - Node.js (v18+ recommended)
-- Yarn or npm
+- Yarn (Corepack enabled)
 
 Steps:
 1. Install dependencies
 
 ```bash
-npm install
-# or
-# yarn
+yarn install
 ```
 
 2. Start dev server
 
 ```bash
-npm run start
-# or
-# yarn dev
+yarn start
 ```
 
 3. Validate country data flow
-- Open the app at `http://localhost:5173` (or the port printed by the dev server).
+- Open the app at `http://localhost:3000` (or the port printed by the dev server).
 - Verify that the country list loads and you can open a country detail view.
 
 4. Validate dark mode
