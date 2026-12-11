@@ -29,7 +29,7 @@ const renderComponent = () => {
 
 describe('Shoul render component List Coutries', () => {
     beforeEach(() => {
-        store.dispatch(update(''))
+        store.dispatch(update('Brazil'))
         mockedToRequestAll.mockReset()
     })
 
@@ -53,12 +53,14 @@ describe('Shoul render component List Coutries', () => {
 
         renderComponent()
 
-        const select = await waitFor(() => screen.getByLabelText('select-country'))
-        expect(select).toBeInTheDocument()
+        const input = await waitFor(() => screen.getByRole('combobox', { name: /selecione um país/i }))
+        expect(input).toBeInTheDocument()
+
+        fireEvent.focus(input)
         expect(screen.getByRole('option', { name: 'Brazil' })).toBeInTheDocument()
         expect(screen.getByRole('option', { name: 'Canada' })).toBeInTheDocument()
 
-        fireEvent.change(select, { target: { value: 'Brazil' } })
+        fireEvent.mouseDown(screen.getByRole('option', { name: 'Brazil' }))
 
         expect(store.getState().country.country).toBe('Brazil')
     })
@@ -71,13 +73,13 @@ describe('Shoul render component List Coutries', () => {
 
         renderComponent()
 
-        const select = await waitFor(() => screen.getByLabelText('select-country'))
-        expect(select).toBeInTheDocument()
+        const input = await waitFor(() => screen.getByRole('combobox', { name: /selecione um país/i }))
+        fireEvent.focus(input)
         expect(screen.getByRole('option', { name: 'Argentina' })).toBeInTheDocument()
         expect(screen.getByRole('option', { name: 'Chile' })).toBeInTheDocument()
     })
 
-    it('Should default to Angola while the app loads the country details', async () => {
+    it('Should default to Brazil while the app loads the country details', async () => {
         mockedToRequestAll.mockResolvedValue({
             data: [
                 { name: { common: 'Angola' }, cca3: 'AGO', flags: { svg: 'flag' } },
@@ -88,8 +90,8 @@ describe('Shoul render component List Coutries', () => {
 
         renderComponent()
 
-        const select = await waitFor(() => screen.getByLabelText('select-country'))
-        expect((select as HTMLSelectElement).value).toBe('Angola')
+        const input = await waitFor(() => screen.getByRole('combobox', { name: /selecione um país/i }))
+        expect((input as HTMLInputElement).value).toBe('Brazil')
     })
 
     const mockDataTest = [{

@@ -1,19 +1,19 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 
 import { alphabeticalOrderData } from '../utils/alphabeticalOrder'
 import { useDispatch, useSelector } from 'react-redux'
 import { update } from '../feature/country/countrySlice'
 import Loading from './Load'
+import { CountryAutocomplete } from './CountryAutocomplete'
 
 import { toRequestAll } from '../service/request'
 import { useQuery } from 'react-query'
-import { Country, ICommonName } from '../interfaces'
+import { Country } from '../interfaces'
 
 export const ListCountries = () => {
   const dispatch = useDispatch()
   const selectedCountry = useSelector((state: any) => state.country?.country)
   const { data, isError, isLoading } = useQuery('requestAll', toRequestAll)
-  const [query, setQuery] = useState('')
 
   const resolvedCountries = Array.isArray(data)
     ? data
@@ -32,19 +32,16 @@ export const ListCountries = () => {
     return 'Unavailable'
   }
 
-  const visibleCountries = countries.filter((c) => getDisplayName(c) !== 'Unavailable')
-  const filteredCountries = useMemo(() => {
-    const term = query.trim().toLowerCase()
-    if (!term) return visibleCountries
+  const visibleCountries = useMemo(
+    () =>
+      countries
+        .map((country) => getDisplayName(country))
+        .filter((name) => name !== 'Unavailable'),
+    [countries]
+  )
 
-    return visibleCountries.filter((country) => getDisplayName(country).toLowerCase().includes(term))
-  }, [query, visibleCountries])
-
-  const selectCountry = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value
-    if (value) {
-      dispatch(update(value))
-    }
+  const handleCountryChange = (value: string) => {
+    dispatch(update(value))
   }
 
   if (isError) {
@@ -57,34 +54,12 @@ export const ListCountries = () => {
         <Loading type='info'>Waiting for list countries</Loading>
       ) : (
         <div className="country-selector-shell">
-          <label className="country-selector-label" htmlFor="country-select">
-            SELECIONE UM PAÍS
-          </label>
-          <div className="select-field-wrap">
-            <select
-              id="country-select"
-              className="country-selector"
-              onChange={selectCountry}
-              aria-label="select-country"
-              value={selectedCountry || 'Angola'}
-            >
-              <option value="">Selecione um país</option>
-              {filteredCountries.length > 0 ? (
-                filteredCountries.map((country: ICommonName & Country, idx: number) => {
-                  const display = String(getDisplayName(country))
-                  const value = String(display)
-                  return (
-                    <option key={`${value}-${idx}`} value={value}>
-                      {display}
-                    </option>
-                  )
-                })
-              ) : (
-                <option value="">Nenhum país encontrado</option>
-              )}
-            </select>
-            <span className="select-chevron" aria-hidden="true">⌄</span>
-          </div>
+          <CountryAutocomplete
+            id="country-select"
+            options={visibleCountries}
+            value={selectedCountry || ''}
+            onChange={handleCountryChange}
+          />
         </div>
       )}
     </div>

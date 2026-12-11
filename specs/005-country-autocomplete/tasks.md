@@ -51,14 +51,14 @@ Single frontend project: application code in `src/`, component tests in `src/com
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Add component tests for open-on-focus, contains filtering, accent-insensitive matching, and mouse selection in `src/components/___tests__/CountryAutocomplete.spec.tsx`
-- [ ] T007 [P] [US1] Update list tests for the Brazil default and selection dispatch in `src/components/___tests__/ListCoutries.spec.tsx`
+- [X] T006 [P] [US1] Add component tests for open-on-focus, contains filtering, accent-insensitive matching, and mouse selection in `src/components/___tests__/CountryAutocomplete.spec.tsx`
+- [X] T007 [P] [US1] Update list tests for the Brazil default and selection dispatch in `src/components/___tests__/ListCoutries.spec.tsx`
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Create the controlled `CountryAutocomplete` component with input, focus/click open, filtered listbox, and pointer selection in `src/components/CountryAutocomplete.tsx` (depends on T003-T007)
-- [ ] T009 [US1] Integrate `CountryAutocomplete` into `src/components/ListCountries.tsx`, replacing the `<select>`, excluding `Unavailable` names, and preserving loading/error states (depends on T008)
-- [ ] T010 [US1] Change the Redux initial country from Angola to Brazil in `src/feature/country/countrySlice.ts`
+- [X] T008 [US1] Create the controlled `CountryAutocomplete` component with input, focus/click open, filtered listbox, and pointer selection in `src/components/CountryAutocomplete.tsx` (depends on T003-T007)
+- [X] T009 [US1] Integrate `CountryAutocomplete` into `src/components/ListCountries.tsx`, replacing the `<select>`, excluding `Unavailable` names, and preserving loading/error states (depends on T008)
+- [X] T010 [US1] Change the Redux initial country from Angola to Brazil in `src/feature/country/countrySlice.ts`
 
 **Checkpoint**: User Story 1 is fully functional and independently testable.
 

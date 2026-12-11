@@ -7,7 +7,7 @@ interface CountryState {
 const countrySlice = createSlice({
     name: 'country',
     initialState: {
-        country: 'Angola',
+        country: 'Brazil',
     } as CountryState,
     reducers: {
         update: (state, action: PayloadAction<string>) => {
