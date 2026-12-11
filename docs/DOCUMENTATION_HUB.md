@@ -195,7 +195,7 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
 
 6. DEPLOY
    ↓ Ler: QUICK_REFERENCE.md (Deployment Checklist)
-   ↓ Executar npm test, npm run build
+   ↓ Executar yarn test, yarn build
    ↓ GitHub Pages deploy
 ```
 
@@ -469,8 +469,8 @@ QUICK_REFERENCE.md
 
 ### Antes de deploy
 - [ ] `tsc --noEmit` OK?
-- [ ] `npm test` OK?
-- [ ] `npm run build` OK?
+- [ ] `yarn test` OK?
+- [ ] `yarn build` OK?
 - [ ] Sem console errors?
 - [ ] Review aprovado?
 

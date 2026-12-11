@@ -285,7 +285,7 @@ src/components/___tests__/
 }
 ```
 
-**Command:** `npm test` - Executa com coverage e sem watch
+**Command:** `yarn test` - Executa com coverage e sem watch
 
 ---
 
@@ -308,8 +308,8 @@ src/components/___tests__/
 
 **Deploy Script:**
 ```bash
-npm run predeploy  # npm run build
-npm run deploy     # gh-pages -d build
+yarn predeploy  # yarn build
+yarn deploy     # gh-pages -d build
 ```
 
 ---

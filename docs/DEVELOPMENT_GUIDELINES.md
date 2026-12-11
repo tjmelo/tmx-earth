@@ -747,7 +747,7 @@ it('should display selected country', () => {
 - [ ] Cancel previous requests on new request
 
 #### Bundle Size
-- [ ] Audit dependencies: `npm ls`
+- [ ] Audit dependencies: `yarn list`
 - [ ] Check bundle size: `webpack-bundle-analyzer`
 - [ ] Remove unused dependencies
 - [ ] Use tree-shaking friendly imports
@@ -848,9 +848,9 @@ Installation and setup instructions
 Folder organization
 
 ## Available Scripts
-- npm start
-- npm test
-- npm run build
+- yarn start
+- yarn test
+- yarn build
 
 ## API Documentation
 Endpoints and usage
