@@ -277,7 +277,8 @@ input:focus-visible {
   color: var(--muted);
 }
 
-.country-autocomplete-input:focus {
+.country-autocomplete-input:focus,
+.country-autocomplete-input:focus-visible {
   outline: none;
   border-color: var(--purple);
   box-shadow: 0 0 0 3px rgba(123, 78, 231, 0.18);
@@ -314,6 +315,12 @@ input:focus-visible {
   color: var(--ink);
 }
 
+.country-autocomplete-clear:focus-visible {
+  outline: none;
+  color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(123, 78, 231, 0.18);
+}
+
 .country-autocomplete-listbox {
   position: absolute;
   top: calc(100% + 0.35rem);
@@ -344,6 +351,10 @@ input:focus-visible {
 .country-autocomplete-option.is-active {
   background: var(--purple-soft);
   color: var(--purple);
+}
+
+.country-autocomplete-option.is-active {
+  box-shadow: inset 0 0 0 1px var(--purple);
 }
 
 .country-autocomplete-option[aria-selected="true"] {
