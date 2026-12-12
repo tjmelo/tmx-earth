@@ -72,12 +72,12 @@ Single frontend project: application code in `src/`, component tests in `src/com
 
 ### Tests for User Story 2
 
-- [ ] T011 [P] [US2] Add ARIA and keyboard tests for ArrowDown/ArrowUp, Enter, Escape, and Home/End in `src/components/___tests__/CountryAutocomplete.spec.tsx`
+- [X] T011 [P] [US2] Add ARIA and keyboard tests for ArrowDown/ArrowUp, Enter, Escape, and Home/End in `src/components/___tests__/CountryAutocomplete.spec.tsx`
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Implement combobox ARIA attributes, active-option tracking, and keyboard handlers in `src/components/CountryAutocomplete.tsx` (depends on T008 and T011)
-- [ ] T013 [US2] Add active-option and focus-visible styling for the combobox in `src/styles/shadowStyles.ts` and `src/styles/global.scss`
+- [X] T012 [US2] Implement combobox ARIA attributes, active-option tracking, and keyboard handlers in `src/components/CountryAutocomplete.tsx` (depends on T008 and T011)
+- [X] T013 [US2] Add active-option and focus-visible styling for the combobox in `src/styles/shadowStyles.ts` and `src/styles/global.scss`
 
 **Checkpoint**: User Stories 1 and 2 work independently.
 

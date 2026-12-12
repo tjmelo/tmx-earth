@@ -31,10 +31,8 @@ export const CountryAutocomplete = ({
   const [activeIndex, setActiveIndex] = useState(-1)
 
   useEffect(() => {
-    if (!isOpen) {
-      setInputValue(value)
-    }
-  }, [value, isOpen])
+    setInputValue(value)
+  }, [value])
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -83,7 +81,7 @@ export const CountryAutocomplete = ({
       case 'ArrowDown': {
         event.preventDefault()
         if (!isOpen) {
-          setIsOpen(true)
+          openList()
           setActiveIndex(filteredOptions.length > 0 ? 0 : -1)
           return
         }
@@ -94,7 +92,7 @@ export const CountryAutocomplete = ({
       case 'ArrowUp': {
         event.preventDefault()
         if (!isOpen) {
-          setIsOpen(true)
+          openList()
           setActiveIndex(filteredOptions.length > 0 ? filteredOptions.length - 1 : -1)
           return
         }
