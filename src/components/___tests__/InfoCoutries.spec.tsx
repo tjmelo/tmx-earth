@@ -34,6 +34,31 @@ describe('Should render the information of coutries', () => {
         expect(asFragment()).toMatchSnapshot();
     })
 
+    it('Should replace the loaded details with the empty-state prompt after clearing the selection', async () => {
+        mockedToRequestOne.mockResolvedValueOnce({
+            data: [{ name: { common: 'Brazil' }, flags: { svg: 'flag' } }],
+        } as never)
+
+        render(
+            <Provider store={store}>
+                <InfoCountries />
+            </Provider>
+        )
+
+        act(() => {
+            store.dispatch(update('Brazil'))
+        })
+
+        expect(await screen.findByText('Brazil')).toBeInTheDocument()
+
+        act(() => {
+            store.dispatch(update(''))
+        })
+
+        expect(await screen.findByText('Type the name of a country')).toBeInTheDocument()
+        expect(screen.queryByText('Brazil')).not.toBeInTheDocument()
+    })
+
     it('Should preserve the previous details while loading a new country', async () => {
         mockedToRequestOne.mockResolvedValueOnce({
             data: [{ name: { common: 'Brazil' }, flags: { svg: 'flag' } }],

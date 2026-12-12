@@ -94,6 +94,34 @@ describe('Shoul render component List Coutries', () => {
         expect((input as HTMLInputElement).value).toBe('Brazil')
     })
 
+    it('Should clear the selected country and restore the full list when the clear action is used', async () => {
+        mockedToRequestAll.mockResolvedValue({
+            data: [
+                { name: { common: 'Brazil' }, cca3: 'BRA', flags: { svg: 'flag' } },
+                { name: { common: 'Canada' }, cca3: 'CAN', flags: { svg: 'flag' } },
+            ],
+            status: 200,
+        } as never)
+
+        renderComponent()
+
+        const input = await waitFor(() => screen.getByRole('combobox', { name: /selecione um país/i }))
+        fireEvent.focus(input)
+        fireEvent.mouseDown(screen.getByRole('option', { name: 'Canada' }))
+
+        expect(store.getState().country.country).toBe('Canada')
+
+        fireEvent.click(screen.getByRole('button', { name: /limpar seleção/i }))
+
+        expect(store.getState().country.country).toBe('')
+        expect(input).toHaveValue('')
+
+        fireEvent.focus(input)
+
+        expect(screen.getByRole('option', { name: 'Brazil' })).toBeInTheDocument()
+        expect(screen.getByRole('option', { name: 'Canada' })).toBeInTheDocument()
+    })
+
     const mockDataTest = [{
         name: { common: 'Test common A' },
         flag: 'test flag'

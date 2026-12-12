@@ -91,13 +91,13 @@ Single frontend project: application code in `src/`, component tests in `src/com
 
 ### Tests for User Story 3
 
-- [ ] T014 [P] [US3] Add no-results and clear-action tests in `src/components/___tests__/CountryAutocomplete.spec.tsx`
-- [ ] T015 [P] [US3] Add an integration test that clearing dispatches an empty selection in `src/components/___tests__/ListCoutries.spec.tsx`
+- [X] T014 [P] [US3] Add no-results and clear-action tests in `src/components/___tests__/CountryAutocomplete.spec.tsx`
+- [X] T015 [P] [US3] Add an integration test that clearing dispatches an empty selection in `src/components/___tests__/ListCoutries.spec.tsx`
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Implement the no-results message and clear action in `src/components/CountryAutocomplete.tsx` (depends on T012 and T014)
-- [ ] T017 [US3] Confirm clearing renders the existing empty-state prompt via `src/components/Countries/InfoCountries.tsx` and extend `src/components/___tests__/InfoCoutries.spec.tsx` if coverage is missing
+- [X] T016 [US3] Implement the no-results message and clear action in `src/components/CountryAutocomplete.tsx` (depends on T012 and T014)
+- [X] T017 [US3] Confirm clearing renders the existing empty-state prompt via `src/components/Countries/InfoCountries.tsx` and extend `src/components/___tests__/InfoCoutries.spec.tsx` if coverage is missing
 
 **Checkpoint**: All three user stories are independently functional.
 

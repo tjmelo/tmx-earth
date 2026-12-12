@@ -181,4 +181,61 @@ describe('CountryAutocomplete', () => {
       expect(screen.getByRole('option', { name: 'Angola' })).toHaveAttribute('aria-selected', 'false')
     })
   })
+
+  describe('empty and unmatched recovery', () => {
+    it('shows a clear no-results message when the term matches no country', () => {
+      render(<CountryAutocomplete options={options} value="Brazil" onChange={jest.fn()} />)
+
+      const input = screen.getByRole('combobox', { name: /selecione um país/i })
+      fireEvent.focus(input)
+      fireEvent.change(input, { target: { value: 'zzz' } })
+
+      expect(screen.getByRole('listbox')).toBeInTheDocument()
+      expect(screen.getByRole('status')).toHaveTextContent('Nenhum país encontrado')
+      expect(screen.queryAllByRole('option')).toHaveLength(0)
+      expect(input).toHaveAttribute('aria-expanded', 'true')
+      expect(input).not.toHaveAttribute('aria-activedescendant')
+    })
+
+    it('restores the full option list when the unmatched text is cleared', () => {
+      render(<CountryAutocomplete options={options} value="Brazil" onChange={jest.fn()} />)
+
+      const input = screen.getByRole('combobox', { name: /selecione um país/i })
+      fireEvent.focus(input)
+      fireEvent.change(input, { target: { value: 'zzz' } })
+      expect(screen.getByRole('status')).toBeInTheDocument()
+
+      fireEvent.change(input, { target: { value: '' } })
+
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.getAllByRole('option')).toHaveLength(options.length)
+    })
+
+    it('clears the current selection, the typed text, and the open list via the clear action', () => {
+      const onChange = jest.fn()
+      const { rerender } = render(<CountryAutocomplete options={options} value="Brazil" onChange={onChange} />)
+
+      const input = screen.getByRole('combobox', { name: /selecione um país/i })
+      fireEvent.focus(input)
+      fireEvent.change(input, { target: { value: 'can' } })
+
+      fireEvent.click(screen.getByRole('button', { name: /limpar seleção/i }))
+
+      expect(onChange).toHaveBeenCalledWith('')
+      expect(input).toHaveValue('')
+      expect(input).toHaveAttribute('placeholder', 'Selecione um país')
+      expect(input).toHaveAttribute('aria-expanded', 'false')
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+
+      rerender(<CountryAutocomplete options={options} value="" onChange={onChange} />)
+
+      expect(screen.queryByRole('button', { name: /limpar seleção/i })).not.toBeInTheDocument()
+    })
+
+    it('keeps the clear action hidden when there is no selection or typed text', () => {
+      render(<CountryAutocomplete options={options} value="" onChange={jest.fn()} />)
+
+      expect(screen.queryByRole('button', { name: /limpar seleção/i })).not.toBeInTheDocument()
+    })
+  })
 })
