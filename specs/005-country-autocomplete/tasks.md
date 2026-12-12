@@ -107,11 +107,11 @@ Single frontend project: application code in `src/`, component tests in `src/com
 
 **Purpose**: Update snapshots, validate the full experience, and confirm no unintended changes.
 
-- [ ] T018 [P] Review and update affected snapshots in `src/components/___tests__/__snapshots__/ListCoutries.spec.tsx.snap`
-- [ ] T019 [P] Run `yarn test` across `src/components/___tests__/` and `src/utils/countrySearch.spec.ts` and fix any remaining failures
-- [ ] T020 [P] Run `yarn build` and `yarn stylelint` for `src/styles/shadowStyles.ts` and `src/styles/global.scss` to validate bundling and styles
-- [ ] T021 Validate every manual scenario in `specs/005-country-autocomplete/quickstart.md`, including light/dark mode and screen-reader announcements
-- [ ] T022 Review `git diff` for scope, confirm no dependency changes, and verify the Module Federation contract in `config/webpack.common.ts` is unchanged
+- [X] T018 [P] Review and update affected snapshots in `src/components/___tests__/__snapshots__/ListCoutries.spec.tsx.snap`
+- [X] T019 [P] Run `yarn test` across `src/components/___tests__/` and `src/utils/countrySearch.spec.ts` and fix any remaining failures
+- [X] T020 [P] Run `yarn build` and `yarn stylelint` for `src/styles/shadowStyles.ts` and `src/styles/global.scss` to validate bundling and styles
+- [X] T021 Validate every manual scenario in `specs/005-country-autocomplete/quickstart.md`, including light/dark mode and screen-reader announcements
+- [X] T022 Review `git diff` for scope, confirm no dependency changes, and verify the Module Federation contract in `config/webpack.common.ts` is unchanged
 
 ---
 
