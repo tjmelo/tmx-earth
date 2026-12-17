@@ -10,6 +10,7 @@ import { createPortal } from "react-dom"
 import shadowStyles from './styles/shadowStyles'
 import { useAppearancePreference } from "./hooks/useAppearancePreference"
 import DarkModeToggle from "./components/DarkModeToggle"
+import { FAVICON_DATA_URL } from "./constants/favicon"
 
 const queryClient = new QueryClient()
 
@@ -57,7 +58,7 @@ const AppContent = ({ appearance }: { appearance: string }) => {
                         <header className="app-header">
                             <div className="brand-block">
                                 <div className="brand-mark" aria-hidden="true">
-                                    <span className="brand-mark-inner" />
+                                    <img className="brand-mark-image" src={FAVICON_DATA_URL} alt="" />
                                 </div>
                                 <div className="brand-copy">
                                     <h1>InfoPaíses</h1>

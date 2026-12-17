@@ -43,6 +43,8 @@ export type TListData = {
     population?: number | string
     area?: number | string
     tld?: string[] | null
+    latlng?: number[] | null
+    maps?: { googleMaps?: string; openStreetMaps?: string } | null
 }
 
 export type AppearancePreference = 'light' | 'dark'
@@ -62,6 +64,8 @@ export type Country = {
     tld?: string[] | null
     coatOfArms?: { svg?: string }
     official?: string
+    latlng?: number[] | null
+    maps?: { googleMaps?: string; openStreetMaps?: string } | null
 }
 
 export interface ITargetEvent {

@@ -85,36 +85,18 @@ input:focus-visible {
 .brand-mark {
   width: 2.2rem;
   height: 2.2rem;
-  border-radius: 50%;
+  border-radius: 0.55rem;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #7d53f8, #5d45d6);
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6);
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.brand-mark-inner {
+.brand-mark-image {
+  width: 100%;
+  height: 100%;
   display: block;
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  position: relative;
-}
-
-.brand-mark-inner::before,
-.brand-mark-inner::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 1.55rem;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.95);
-}
-
-.brand-mark-inner::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+  object-fit: cover;
 }
 
 .brand-copy {
@@ -610,36 +592,46 @@ input:focus-visible {
   flex: 1;
   min-height: 240px;
   border-radius: 1rem;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(125,83,248,0.15), transparent 45%),
-    linear-gradient(180deg, #f4f6f7, #e9edf0);
+  background: var(--panel-soft);
   border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.map-block::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 28% 30%, rgba(255,255,255,0.9) 0 2%, transparent 2.5%),
-    radial-gradient(circle at 12% 22%, rgba(255,255,255,0.9) 0 3.5%, transparent 4%),
-    radial-gradient(circle at 60% 70%, rgba(255,255,255,0.9) 0 4%, transparent 4.5%),
-    radial-gradient(circle at 70% 30%, rgba(255,255,255,0.9) 0 3%, transparent 3.5%);
-  opacity: 0.45;
+.map-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 0;
 }
 
-.map-dot {
+.map-link {
   position: absolute;
-  left: 50%;
-  top: 55%;
-  width: 1rem;
-  height: 1rem;
-  margin-left: -0.5rem;
-  margin-top: -0.5rem;
-  border-radius: 50%;
-  background: var(--purple);
-  box-shadow: 0 0 0 8px rgba(123,78,231,0.18);
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+.map-link:hover {
+  text-decoration: underline;
+}
+
+.map-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 @media (max-width: 900px) {

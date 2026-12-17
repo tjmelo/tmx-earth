@@ -1,6 +1,17 @@
 import React from 'react'
 import { IMountListCountries } from '../../interfaces'
 
+const getLocationBounds = (lat: number, lng: number) => {
+  const latSpan = 5
+  const lngSpan = 5
+  const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+  const south = clamp(lat - latSpan, -85, 85)
+  const north = clamp(lat + latSpan, -85, 85)
+  const west = clamp(lng - lngSpan, -180, 180)
+  const east = clamp(lng + lngSpan, -180, 180)
+  return { south, north, west, east }
+}
+
 export const MountListCountries: React.FC<IMountListCountries> = ({ data }: IMountListCountries) => {
   const renderName = (countryName?: { common?: string; official?: string }) => countryName?.common || countryName?.official || 'Unavailable'
   const renderValue = (value: string | number | undefined | null, fallback = 'Unavailable') => value === undefined || value === null || value === '' ? fallback : value
@@ -88,6 +99,14 @@ export const MountListCountries: React.FC<IMountListCountries> = ({ data }: IMou
   const currency = currencyKey ? data.currencies?.[currencyKey] : undefined
   const population = Number(data.population ?? 0).toLocaleString('pt-BR') || 'Indisponível'
   const area = Number(data.area ?? 0).toLocaleString('pt-BR') || 'Indisponível'
+  const lat = Array.isArray(data.latlng) && typeof data.latlng[0] === 'number' ? data.latlng[0] : undefined
+  const lng = Array.isArray(data.latlng) && typeof data.latlng[1] === 'number' ? data.latlng[1] : undefined
+  const hasLocation = typeof lat === 'number' && typeof lng === 'number'
+  const mapBounds = hasLocation ? getLocationBounds(lat as number, lng as number) : null
+  const mapEmbedUrl = mapBounds
+    ? `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(`${mapBounds.west},${mapBounds.south},${mapBounds.east},${mapBounds.north}`)}&layer=mapnik&marker=${encodeURIComponent(`${lat},${lng}`)}`
+    : undefined
+  const mapLink = data.maps?.openStreetMaps || data.maps?.googleMaps || (hasLocation ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=6/${lat}/${lng}` : undefined)
   return (
     <div className="country-profile">
       <div className="country-hero">
@@ -162,7 +181,24 @@ export const MountListCountries: React.FC<IMountListCountries> = ({ data }: IMou
         <div className="info-panel map-panel">
           <div className="panel-title">LOCALIZAÇÃO</div>
           <div className="map-block">
-            <div className="map-dot" aria-hidden="true" />
+            {mapEmbedUrl ? (
+              <>
+                <iframe
+                  className="map-embed"
+                  title={`Mapa de ${countryName}`}
+                  src={mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                {mapLink && (
+                  <a className="map-link" href={mapLink} target="_blank" rel="noreferrer">
+                    Ver mapa ampliado
+                  </a>
+                )}
+              </>
+            ) : (
+              <div className="map-placeholder">Localização indisponível</div>
+            )}
           </div>
         </div>
       </div>
