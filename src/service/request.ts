@@ -46,6 +46,35 @@ const getSafeObject = (value: unknown) => {
     return value && typeof value === 'object' ? value as Record<string, unknown> : {}
 }
 
+const getLatLng = (value: unknown): number[] | undefined => {
+    if (!Array.isArray(value) || value.length < 2) {
+        return undefined
+    }
+
+    const [lat, lng] = value
+    if (typeof lat !== 'number' || typeof lng !== 'number' || Number.isNaN(lat) || Number.isNaN(lng)) {
+        return undefined
+    }
+
+    return [lat, lng]
+}
+
+const getMaps = (value: unknown): { googleMaps?: string; openStreetMaps?: string } | undefined => {
+    if (!value || typeof value !== 'object') {
+        return undefined
+    }
+
+    const raw = value as Record<string, unknown>
+    const googleMaps = getStringValue(raw.googleMaps)
+    const openStreetMaps = getStringValue(raw.openStreetMaps)
+
+    if (!googleMaps && !openStreetMaps) {
+        return undefined
+    }
+
+    return { googleMaps, openStreetMaps }
+}
+
 export const normalizeCountry = (country: Partial<Country> | null | undefined): Country => {
     const commonName = getCommonName(country)
     const rawName = country?.name
@@ -80,6 +109,8 @@ export const normalizeCountry = (country: Partial<Country> | null | undefined): 
         coatOfArms: {
             svg: getSafeString(safeCoatOfArms.svg),
         },
+        latlng: getLatLng((country as any)?.latlng),
+        maps: getMaps((country as any)?.maps),
     }
 }
 

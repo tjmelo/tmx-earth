@@ -301,9 +301,10 @@ exports[`Should render a Mount List Country 1`] = `
           class="map-block"
         >
           <div
-            aria-hidden="true"
-            class="map-dot"
-          />
+            class="map-placeholder"
+          >
+            Localização indisponível
+          </div>
         </div>
       </div>
     </div>
