@@ -7,13 +7,13 @@ import Loading from './Load'
 import { CountryAutocomplete } from './CountryAutocomplete'
 
 import { toRequestAll } from '../service/request'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Country } from '../interfaces'
 
 export const ListCountries = () => {
   const dispatch = useDispatch()
   const selectedCountry = useSelector((state: any) => state.country?.country)
-  const { data, isError, isLoading } = useQuery('requestAll', toRequestAll)
+  const { data, isError, isPending } = useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })
 
   const resolvedCountries = Array.isArray(data)
     ? data
@@ -50,7 +50,7 @@ export const ListCountries = () => {
 
   return (
     <div className="container country-list-panel">
-      {isLoading && !data ? (
+      {isPending && !data ? (
         <Loading type='info'>Waiting for list countries</Loading>
       ) : (
         <div className="country-selector-shell">

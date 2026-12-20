@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "react-query"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Provider } from "react-redux"
 import { ListCountries } from "./components/ListCountries"
 import store from "./store/store"
