@@ -5,7 +5,7 @@ import { ListCountries } from '../ListCountries'
 import { Provider } from 'react-redux'
 import store from '../../store/store'
 import { alphabeticalOrderData } from '../../utils/alphabeticalOrder'
-import { QueryClient, QueryClientProvider } from 'react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { toRequestAll } from '../../service/request'
 import { update } from '../../feature/country/countrySlice'
 

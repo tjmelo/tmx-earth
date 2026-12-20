@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import store from "../../store/store";
 import { update } from '../../feature/country/countrySlice';
 import { toRequestOne } from '../../service';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 jest.mock('../../service', () => ({
     toRequestOne: jest.fn(),
@@ -17,6 +18,18 @@ jest.mock('../Mount', () => ({
 
 const mockedToRequestOne = toRequestOne as jest.MockedFunction<typeof toRequestOne>
 
+const renderComponent = () => {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+
+    return render(
+        <QueryClientProvider client={queryClient}>
+            <Provider store={store}>
+                <InfoCountries />
+            </Provider>
+        </QueryClientProvider>
+    )
+}
+
 describe('Should render the information of coutries', () => {
     beforeEach(() => {
         store.dispatch(update(''))
@@ -24,11 +37,7 @@ describe('Should render the information of coutries', () => {
     })
 
     it('Should render without a default value', async () => {
-        const { asFragment } = render(
-            <Provider store={store}>
-                <InfoCountries />
-            </Provider>
-        )
+        const { asFragment } = renderComponent()
 
         expect(await screen.findByText('Type the name of a country')).toBeInTheDocument()
         expect(asFragment()).toMatchSnapshot();
@@ -39,11 +48,7 @@ describe('Should render the information of coutries', () => {
             data: [{ name: { common: 'Brazil' }, flags: { svg: 'flag' } }],
         } as never)
 
-        render(
-            <Provider store={store}>
-                <InfoCountries />
-            </Provider>
-        )
+        renderComponent()
 
         act(() => {
             store.dispatch(update('Brazil'))
@@ -64,11 +69,7 @@ describe('Should render the information of coutries', () => {
             data: [{ name: { common: 'Brazil' }, flags: { svg: 'flag' } }],
         } as never)
 
-        render(
-            <Provider store={store}>
-                <InfoCountries />
-            </Provider>
-        )
+        renderComponent()
 
         act(() => {
             store.dispatch(update('Brazil'))
@@ -89,11 +90,7 @@ describe('Should render the information of coutries', () => {
             data: [],
         } as never)
 
-        render(
-            <Provider store={store}>
-                <InfoCountries />
-            </Provider>
-        )
+        renderComponent()
 
         act(() => {
             store.dispatch(update('Unknown Country'))
@@ -122,11 +119,7 @@ describe('Should render the information of coutries', () => {
                 }],
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Canada'))
@@ -154,11 +147,7 @@ describe('Should render the information of coutries', () => {
                 }],
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('France'))
@@ -186,11 +175,7 @@ describe('Should render the information of coutries', () => {
                 },
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Peru'))
@@ -207,11 +192,7 @@ describe('Should render the information of coutries', () => {
                 data: [],
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Nonexistent Country'))
@@ -225,11 +206,7 @@ describe('Should render the information of coutries', () => {
                 data: [{ name: { common: 'Germany' }, flags: { svg: 'flag' } }],
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Germany'))
@@ -253,11 +230,7 @@ describe('Should render the information of coutries', () => {
         it('displays error message when lookup request fails and no previous data is available', async () => {
             mockedToRequestOne.mockRejectedValueOnce(new Error('Network error'))
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Italy'))
@@ -271,11 +244,7 @@ describe('Should render the information of coutries', () => {
                 data: [{ name: { common: 'Spain' }, flags: { svg: 'flag' } }],
             } as never)
 
-            render(
-                <Provider store={store}>
-                    <InfoCountries />
-                </Provider>
-            )
+            renderComponent()
 
             act(() => {
                 store.dispatch(update('Spain'))

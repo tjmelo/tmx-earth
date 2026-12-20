@@ -1,5 +1,6 @@
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { ReactNode } from 'react';
 import { useSelector } from 'react-redux';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { AppLoading } from '../../components/Skeleton';
 
 import MountListCountries from '../Mount';
@@ -23,62 +24,48 @@ const getDetails = (data: Country[] | Country | null | undefined): Country[] => 
 
 export const InfoCountries = () => {
     const country = useSelector((state: ICountry) => state.country.country);
-    const [info, setInfo] = useState<ReactNode>([]);
-    const [lastLoadedCountry, setLastLoadedCountry] = useState<string | null>(null);
-    const [isLoadingDetails, setIsLoadingDetails] = useState(false);
+    const hasSelection = Boolean(country) && country !== DEFAULT.title;
+    const { data, isPending, isFetching, isError, isPlaceholderData } = useQuery({
+        queryKey: ['country', country],
+        queryFn: () => toRequestOne(country),
+        enabled: hasSelection,
+        placeholderData: keepPreviousData,
+    });
 
-    const getData = async (fetchData: Promise<ICountryResponse>, selectedCountry: string) => {
-        try {
-            const { data } = await fetchData;
-            if (selectedCountry !== country) {
-                return;
-            }
-
-            const detailsList = getDetails(data)
-            const details = detailsList.length > 0
-                ? detailsList.map((el, index) => {
-                    const detail = el as Country
-                    return <MountListCountries data={detail as unknown as TListData} key={`${JSON.stringify(el)}-${index}`} />
-                })
-                : <Loading type='warning'>{`No details available for ${selectedCountry}.`}</Loading>
-
-            setInfo(details)
-            setLastLoadedCountry(selectedCountry)
-            setIsLoadingDetails(false)
-        } catch (e) {
-            console.error(e)
-            if (selectedCountry === country) {
-                if (!lastLoadedCountry) {
-                    setInfo(<Loading type='danger'>Unable to load country details right now.</Loading>)
-                }
-                setIsLoadingDetails(false)
-            }
-        }
+    if (!hasSelection) {
+        return (
+            <section className="container country-details-panel">
+                <div className="country-details-content">
+                    <Loading type='warning'>{DEFAULT.title}</Loading>
+                </div>
+            </section>
+        );
     }
 
-    useEffect(() => {
-        if (!country || country === DEFAULT.title || country === '') {
-            setLastLoadedCountry(null)
-            setIsLoadingDetails(false)
-            setInfo(<Loading type='warning'>{DEFAULT.title}</Loading>)
-            return
-        }
+    const detailsList = getDetails(data?.data);
+    const detailNodes: ReactNode = detailsList.map((el, index) => {
+        const detail = el as Country
+        return <MountListCountries data={detail as unknown as TListData} key={`${JSON.stringify(el)}-${index}`} />
+    })
+    const isLoadingNewCountry = isFetching && isPlaceholderData;
 
-        if (!lastLoadedCountry || lastLoadedCountry === country) {
-            setInfo(<AppLoading />)
-        }
-        setIsLoadingDetails(true)
-
-        const data = toRequestOne(country)
-        getData(data, country)
-    }, [country])
+    let content: ReactNode;
+    if (isError && detailsList.length === 0) {
+        content = <Loading type='danger'>Unable to load country details right now.</Loading>;
+    } else if (detailsList.length === 0) {
+        content = isPending || (isFetching && !isPlaceholderData)
+            ? <AppLoading />
+            : <Loading type='warning'>{`No details available for ${country}.`}</Loading>;
+    } else {
+        content = detailNodes;
+    }
 
     return (
         <section className="container country-details-panel">
-            {isLoadingDetails && lastLoadedCountry && lastLoadedCountry !== country ? (
+            {isLoadingNewCountry ? (
                 <Loading type='info'>{`Loading details for ${country}...`}</Loading>
             ) : null}
-            <div className="country-details-content">{info}</div>
+            <div className="country-details-content">{content}</div>
         </section>
     )
 }

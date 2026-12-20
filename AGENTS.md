@@ -1,12 +1,26 @@
-# AGENT.md — TMX Earth
+# AGENTS.md — TMX Earth
 
 Guidance for AI coding agents working in this repository. Prefer this file as the operational source of truth; some material in `docs/` and `specs/` is aspirational or historical.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues for `tjmelo/tmx-earth` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map to GitHub labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
 ## Project Snapshot
 
 - **Name:** `tmx-earth` (v1.3.0)
 - **Purpose:** React SPA for exploring country data (search/select a country, view details).
-- **Runtime stack (actual):** React 18 + TypeScript, Redux Toolkit + React Redux, React Query v3, Axios, SCSS/global styles injected into a Shadow DOM, Webpack 5.
+- **Runtime stack (actual):** React 19 + TypeScript, Redux Toolkit + React Redux, TanStack Query v5, Axios, SCSS/global styles injected into a Shadow DOM, Webpack 5.
 - **Package manager:** **Yarn only.** Use `yarn` / `yarn <script>`. Do not use `npm` or `pnpm` for install or scripts.
 - **Node:** Use a Node 18+ compatible environment (Dockerfile uses Node 20 Alpine).
 
@@ -34,16 +48,16 @@ Notes:
 - `src/index.ts` dynamically imports `./bootstrap`.
 - `src/bootstrap.tsx` mounts `<App />` into `#root`.
 - `src/App.tsx` composes providers and UI:
-  - `Provider` (Redux store) + `QueryClientProvider` (React Query).
+  - `Provider` (Redux store) + `QueryClientProvider` (TanStack Query v5).
   - `AppContent` attaches an **open Shadow DOM** to `#tmx-earth`, injects Bootstrap CDN links/scripts and local `shadowStyles` into the shadow root, then portals the app UI into it.
   - Main UI: header + `DarkModeToggle` + `ListCountries` + `InfoCountries`.
 
 ### State and data flow
 - **Redux (client/UI selection state):** `src/store/store.ts` registers `country` reducer.
   - `src/feature/country/countrySlice.ts` holds `{ country: string }` with initial `"Angola"` and `update(payload)` action.
-- **Server/remote data:** React Query in `ListCountries` (`useQuery('requestAll', toRequestAll)`).
+- **Server/remote data:** TanStack Query v5 in `ListCountries` (`useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })`).
   - `src/components/ListCountries.tsx`: loads all countries, normalizes/selects display names, sorts alphabetically, filters by local query state (UI currently has no visible search input bound here except state), dispatches selected country to Redux.
-- **Country details:** `src/components/Countries/InfoCountries.tsx` reads selected country from Redux and fetches details via `toRequestOne(country)`.
+- **Country details:** `src/components/Countries/InfoCountries.tsx` reads selected country from Redux and fetches details via `toRequestOne(country)` through TanStack Query v5 (`placeholderData: keepPreviousData` preserves the previous country's details while loading).
   - Handles loading/error/empty states; renders `MountListCountries` for detail cards.
 - **Detail rendering:** `src/components/Mount/mountListCountries.tsx` (presentational; defensive formatting/defaults). `sectionList.tsx` exists as a small row component.
 
@@ -68,7 +82,7 @@ src/
   App.tsx                         # providers, shadow DOM, portal, app shell
   bootstrap.tsx / index.ts        # mount/entry
   components/
-    ListCountries.tsx             # country selector (React Query + Redux dispatch)
+    ListCountries.tsx             # country selector (TanStack Query + Redux dispatch)
     Countries/InfoCountries.tsx   # selected-country details fetch/render
     Mount/                        # detail presentation
     Load/                         # loading/error message component
@@ -95,7 +109,7 @@ specs/                            # Spec Kit feature specs (includes aspirationa
 
 - **Match existing patterns.** This codebase is not fully normalized; prefer local consistency over broad refactors.
 - **TypeScript:** keep strict-safe types; avoid `any` unless justified. Shared types live in `src/interfaces/index.ts`.
-- **State boundaries:** Redux for selected-country UI state; React Query/async fetch for remote data. Preserve this unless the task requires a deliberate refactor.
+- **State boundaries:** Redux for selected-country UI state; TanStack Query/async fetch for remote data. Preserve this unless the task requires a deliberate refactor.
 - **API resilience:** keep normalization defensive. Missing/partial provider fields must not crash the UI; prefer `Unavailable`/safe defaults.
 - **UI/Shadow DOM:** styles that must affect the app UI should work inside the shadow root. Be careful when adding global CSS or external assets.
 - **Module Federation:** `config/webpack.common.ts` exposes `./TmxEarth` from `./src/App.tsx`; preserve the exposed module name/contract unless explicitly changing integration.
@@ -113,7 +127,7 @@ specs/                            # Spec Kit feature specs (includes aspirationa
 ## Known Drift / Gotchas (important)
 
 - **Docs drift:** `docs/PROJECT_ANALYSIS.md`, `docs/QUICK_REFERENCE.md`, and `README.md` contain outdated details (e.g., old endpoint/paths, old state shape like `country: []`, missing `src/app` in reality). Trust code over stale docs.
-- **Aspirational specs:** `.specify/memory/constitution.md` and `specs/003-material-design-m3/*` describe a target direction (React 19/Vite/Material UI/MUI, TDD workflow). The current implementation is React 18 + Webpack + custom M3-like styling. Do not silently migrate stacks.
+- **Aspirational specs:** `.specify/memory/constitution.md` and `specs/003-material-design-m3/*` describe a target direction (React 19/Vite/Material UI/MUI, TDD workflow). The current implementation is React 19 + Webpack + custom M3-like styling. Do not silently migrate stacks.
 - **Package manager:** Yarn is the only supported package manager (`yarn.lock` is the lockfile); CI and Docker use Yarn. Do not add `package-lock.json` or use npm/pnpm.
 - **API naming:** code uses `https://countries.dev/`; some docs/comments still reference REST Countries. Keep behavior stable and defensive.
 - **Shadow DOM + Bootstrap CDN:** `App.tsx` injects Bootstrap CSS/JS via CDN inside shadow root. Changes to layout/styles may need shadow-root-aware selectors.
