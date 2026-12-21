@@ -22,7 +22,7 @@ Single-context layout: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs
 - **Purpose:** React SPA for exploring country data (search/select a country, view details).
 - **Runtime stack (actual):** React 19 + TypeScript, Redux Toolkit + React Redux, TanStack Query v5, Axios, SCSS/global styles injected into a Shadow DOM, Webpack 5.
 - **Package manager:** **Yarn only.** Use `yarn` / `yarn <script>`. Do not use `npm` or `pnpm` for install or scripts.
-- **Node:** Use a Node 18+ compatible environment (Dockerfile uses Node 20 Alpine).
+- **Node:** Use Node 22+ (Dockerfile and GitHub Actions use Node 22). Some transitive dependencies now declare `node >=22`.
 
 ## Commands
 
