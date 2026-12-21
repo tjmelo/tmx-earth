@@ -1,6 +1,6 @@
 /**
  * @license React
- * use-sync-external-store-with-selector.production.js
+ * react-dom.production.js
  *
  * Copyright (c) Meta Platforms, Inc. and affiliates.
  *
