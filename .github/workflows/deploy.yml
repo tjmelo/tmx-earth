@@ -73,7 +73,10 @@ jobs:
           git checkout -B release/next
 
           BEFORE=$(git tag --list | sort)
-          yarn release
+          # env-ci reads GITHUB_REF (not the checked-out branch) to decide which
+          # branch semantic-release publishes from. Override it so the git plugin
+          # pushes the version bump to release/next instead of protected main.
+          GITHUB_REF=refs/heads/release/next yarn release
           git fetch --tags origin
           AFTER=$(git tag --list | sort)
           NEW_TAG=$(comm -13 <(echo "$BEFORE") <(echo "$AFTER") | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+' | tail -n1 || true)
