@@ -301,7 +301,7 @@ yarn deploy
 
 `yarn deploy` runs `gh workflow run deploy.yml --ref main`. It requires an authenticated `gh` CLI with access to this repository. There is no `push`/merge trigger for this workflow: merging a branch into `main` will not build, deploy, tag, or release.
 
-When dispatched, the `Deploy` workflow runs style linting, tests, and the production build, publishes `build/` to `https://tjmelo.github.io/tmx-earth/`, then runs `semantic-release`. It derives the next version from Conventional Commits, creates the `vX.Y.Z` tag, and publishes a GitHub release. Use `feat:`, `fix:`, or `BREAKING CHANGE:` in commit messages to control the version bump.
+When dispatched, the `Deploy` workflow runs style linting, tests, and the production build, publishes `build/` to `https://tjmelo.github.io/tmx-earth/`, then runs `semantic-release`. It derives the next version from Conventional Commits, creates the `vX.Y.Z` tag, and publishes a GitHub release. When a new release is created, the same workflow also builds and pushes the Docker image to Docker Hub (`tmwd/tmx-earth`) and GHCR (`ghcr.io/tjmelo/tmx-earth`) with the release version tags. Use `feat:`, `fix:`, or `BREAKING CHANGE:` in commit messages to control the version bump.
 
 **[⬆ back to top](#table-of-contents)**
 
