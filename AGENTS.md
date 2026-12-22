@@ -18,7 +18,7 @@ Single-context layout: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs
 
 ## Project Snapshot
 
-- **Name:** `tmx-earth` (v1.3.0)
+- **Name:** `tmx-earth` (v2.1.0)
 - **Purpose:** React SPA for exploring country data (search/select a country, view details).
 - **Runtime stack (actual):** React 19 + TypeScript, Redux Toolkit + React Redux, TanStack Query v5, Axios, SCSS/global styles injected into a Shadow DOM, Webpack 5.
 - **Package manager:** **Yarn only.** Use `yarn` / `yarn <script>`. Do not use `npm` or `pnpm` for install or scripts.
@@ -34,12 +34,14 @@ yarn start            # webpack-dev-server (config/webpack.dev.ts), default port
 yarn build            # production build to build/ (config/webpack.prod.ts)
 yarn test             # Jest via react-scripts, coverage enabled, non-watch
 yarn stylelint        # lint SCSS (**/*.scss)
-yarn serve            # serve built output from build/
-yarn deploy           # gh-pages deploy (runs predeploy -> build)
+yarn serve            # serve built output from build/ (port 3000)
+yarn deploy           # gh workflow run deploy.yml --ref main (requires authenticated gh CLI)
+yarn release          # semantic-release (run by the Deploy workflow)
 ```
 
 Notes:
-- `predeploy` calls `yarn build`; `yarn deploy` runs it automatically.
+- There is no `predeploy` script. `yarn deploy` dispatches the manual `Deploy` workflow on `main`; merging into `main` alone does not deploy or release.
+- The `Deploy` workflow runs `yarn stylelint`, `yarn test`, `yarn build`, publishes `build/` to GitHub Pages, then runs `semantic-release` via a `release/next` PR (main is protected) and publishes Docker images on a new release tag.
 - There is no dedicated `lint`/`typecheck` script. TypeScript is `strict` (`tsconfig.json`); validate changes with `yarn test`, `yarn build`, and/or `yarn stylelint` as relevant.
 
 ## Architecture (How It Actually Works)
@@ -54,9 +56,9 @@ Notes:
 
 ### State and data flow
 - **Redux (client/UI selection state):** `src/store/store.ts` registers `country` reducer.
-  - `src/feature/country/countrySlice.ts` holds `{ country: string }` with initial `"Angola"` and `update(payload)` action.
+  - `src/feature/country/countrySlice.ts` holds `{ country: string }` with initial `"Brazil"` and `update(payload: string)` action.
 - **Server/remote data:** TanStack Query v5 in `ListCountries` (`useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })`).
-  - `src/components/ListCountries.tsx`: loads all countries, normalizes/selects display names, sorts alphabetically, filters by local query state (UI currently has no visible search input bound here except state), dispatches selected country to Redux.
+  - `src/components/ListCountries.tsx`: loads all countries, normalizes/selects display names, sorts alphabetically, and renders `CountryAutocomplete` (`src/components/CountryAutocomplete.tsx`, search helper in `src/utils/countrySearch.ts`), dispatching the selected country to Redux.
 - **Country details:** `src/components/Countries/InfoCountries.tsx` reads selected country from Redux and fetches details via `toRequestOne(country)` through TanStack Query v5 (`placeholderData: keepPreviousData` preserves the previous country's details while loading).
   - Handles loading/error/empty states; renders `MountListCountries` for detail cards.
 - **Detail rendering:** `src/components/Mount/mountListCountries.tsx` (presentational; defensive formatting/defaults). `sectionList.tsx` exists as a small row component.
@@ -83,6 +85,7 @@ src/
   bootstrap.tsx / index.ts        # mount/entry
   components/
     ListCountries.tsx             # country selector (TanStack Query + Redux dispatch)
+    CountryAutocomplete.tsx       # searchable country selector UI
     Countries/InfoCountries.tsx   # selected-country details fetch/render
     Mount/                        # detail presentation
     Load/                         # loading/error message component
@@ -126,7 +129,7 @@ specs/                            # Spec Kit feature specs (includes aspirationa
 
 ## Known Drift / Gotchas (important)
 
-- **Docs drift:** `docs/PROJECT_ANALYSIS.md`, `docs/QUICK_REFERENCE.md`, and `README.md` contain outdated details (e.g., old endpoint/paths, old state shape like `country: []`, missing `src/app` in reality). Trust code over stale docs.
+- **Docs status:** `README.md`, `AGENTS.md`, and the main `docs/` guides were refreshed to match the code (React 19, Node 22, Yarn, TanStack Query v5, `countries.dev`, port 3000, manual `Deploy` workflow). `docs/pre-code-review-research.md` is a dated recommendation document; `specs/` and `.specify/memory/constitution.md` remain aspirational. Trust code over stale docs.
 - **Aspirational specs:** `.specify/memory/constitution.md` and `specs/003-material-design-m3/*` describe a target direction (React 19/Vite/Material UI/MUI, TDD workflow). The current implementation is React 19 + Webpack + custom M3-like styling. Do not silently migrate stacks.
 - **Package manager:** Yarn is the only supported package manager (`yarn.lock` is the lockfile); CI and Docker use Yarn. Do not add `package-lock.json` or use npm/pnpm.
 - **API naming:** code uses `https://countries.dev/`; some docs/comments still reference REST Countries. Keep behavior stable and defensive.

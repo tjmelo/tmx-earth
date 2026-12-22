@@ -7,9 +7,11 @@
 ## 🚀 Quick Navigation
 
 ### 👶 Primeiro dia no projeto?
-1. Ler: **[PROJECT_ANALYSIS.md](PROJECT_ANALYSIS.md)** (30 min) - Entender arquitetura
-2. Escanear: **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** (10 min) - Overview
-3. Marcar: **[DOCUMENTATION_HUB.md](DOCUMENTATION_HUB.md)** - Para futuras referências
+1. Ler: **[../AGENTS.md](../AGENTS.md)** (10 min) - Fonte operacional de verdade
+2. Ler: **[../README.md](../README.md)** (15 min) - Como iniciar, deployar e releases
+3. Ler: **[PROJECT_ANALYSIS.md](PROJECT_ANALYSIS.md)** (30 min) - Entender arquitetura
+4. Escanear: **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** (10 min) - Overview
+5. Marcar: **[DOCUMENTATION_HUB.md](DOCUMENTATION_HUB.md)** - Para futuras referências
 
 ### 🤖 Você é um AI Agent?
 1. Ler: **[.instructions.md](.instructions.md)** (20 min) - Seu guia completo
@@ -154,10 +156,8 @@
 ## 📊 Estatísticas
 
 ```
-📄 Documentos:        7
-📝 Total de linhas:   4.166+
+📄 Documentos:        10 em /docs (+ adr/, agents/, AGENTS.md e README.md na raiz)
 ⏱️ Tempo de leitura:  2-3 horas (completo)
-🎯 Cobertura:        100% dos tópicos
 ✅ Templates:        5+ prontos
 🚀 Features roadmap: 10+ ideias
 ```
@@ -192,8 +192,6 @@
 
 ---
 
-**Última Atualização:** May 8, 2026  
-**Versão:** 1.0  
-**Status:** ✅ Completo e Pronto para Uso
+**Última Atualização:** Dec 22, 2026 · **Versão:** 1.1 · **Status:** ✅ Atualizado
 
 🚀 **Comece agora! Escolha acima e abra o arquivo.**

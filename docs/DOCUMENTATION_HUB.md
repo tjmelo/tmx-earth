@@ -26,7 +26,7 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
 - Estrutura de diretórios detalhada
 - Fluxo de dados e componentes
 - Redux state management
-- Integração com API REST Countries
+- Integração com API `countries.dev` (e normalização defensiva)
 - Data models e tipos
 - Configuração TypeScript
 - Dependencies e tools
@@ -193,10 +193,10 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
    ↓ Ler: DEVELOPMENT_GUIDELINES.md (Documentation Standards)
    ↓ Adicionar JSDoc, README updates
 
-6. DEPLOY
-   ↓ Ler: QUICK_REFERENCE.md (Deployment Checklist)
-   ↓ Executar yarn test, yarn build
-   ↓ GitHub Pages deploy
+6. DEPLOY & RELEASE
+   ↓ Ler: ../README.md (Build & Deploy / Feature-to-Release Workflow)
+   ↓ Executar yarn stylelint, yarn test, yarn build
+   ↓ gh auth login + yarn deploy (workflow Deploy: GH Pages, semantic-release, Docker)
 ```
 
 ---
@@ -215,7 +215,7 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
 - **QUICK_REFERENCE.md** - Redux patterns [Link](QUICK_REFERENCE.md#-redux-usage-patterns)
 
 ### API Integration
-- **PROJECT_ANALYSIS.md** - API REST Countries [Link](PROJECT_ANALYSIS.md#-integração-com-api-rest-countries)
+- **PROJECT_ANALYSIS.md** - API `countries.dev` [Link](PROJECT_ANALYSIS.md#-integração-com-api-countriesdev)
 - **.instructions.md** - API integration guidelines [Link](.instructions.md#-api-integration-guidelines)
 - **DEVELOPMENT_GUIDELINES.md** - API integration patterns [Link](DEVELOPMENT_GUIDELINES.md#-api-integration)
 - **QUICK_REFERENCE.md** - API usage patterns [Link](QUICK_REFERENCE.md#-api-usage-patterns)
@@ -233,7 +233,7 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
 
 ### Styling
 - **PROJECT_ANALYSIS.md** - Styling & Shadow DOM [Link](PROJECT_ANALYSIS.md#-styling--encapsulamento)
-- **DEVELOPMENT_GUIDELINES.md** - Styling guidelines [Link](DEVELOPMENT_GUIDELINES.md#-styling-guidelines)
+- **.instructions.md** - Styling guidelines [Link](.instructions.md#-styling-guidelines)
 - **QUICK_REFERENCE.md** - Styling patterns [Link](QUICK_REFERENCE.md#-styling-patterns)
 
 ### Performance
@@ -243,7 +243,7 @@ Esta documentação foi cuidadosamente estruturada para fornecer tudo que é nec
 
 ### Security
 - **DEVELOPMENT_GUIDELINES.md** - Security practices [Link](DEVELOPMENT_GUIDELINES.md#-security-practices)
-- **.instructions.md** - Security notes [Link](.instructions.md#-security-notes)
+- **PROJECT_ANALYSIS.md** - Security notes [Link](PROJECT_ANALYSIS.md#-security-notes)
 - **QUICK_REFERENCE.md** - Security checklist [Link](QUICK_REFERENCE.md#-security-checklist)
 
 ### Features & Roadmap
@@ -554,7 +554,7 @@ Esta documentação proporciona:
 ---
 
 **Última atualização:** May 8, 2026  
-**Versão do Projeto:** 1.3.0  
+**Versão do Projeto:** 2.1.0
 **Status:** ✅ Documentação Completa
 
 💡 **Tip:** Bookmark esta página para referência rápida!

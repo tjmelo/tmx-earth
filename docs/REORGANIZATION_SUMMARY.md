@@ -32,10 +32,10 @@ Raiz poluída com 7 arquivos de documentação
 ├── DOCUMENTATION_HUB.md
 └── SUMMARY.md
 
-Raiz limpa com apenas:
-📄 DOCS.md                      ← Entry point
-📄 README.md                    ← Original
-📄 REORGANIZATION.md            ← Info reorganização
+Raiz com:
+📄 DOCS.md                      ← Entry point da documentação
+📄 README.md                    ← Start, deploy e release
+📄 AGENTS.md                    ← Guia operacional para agentes
 ```
 
 ---
@@ -45,8 +45,8 @@ Raiz limpa com apenas:
 ```
 tmx-earth/
 ├── DOCS.md                     ← Aponta para /docs
-├── README.md                   
-├── REORGANIZATION.md           
+├── README.md                   ← Start, deploy e release
+├── AGENTS.md                   ← Guia operacional para agentes
 │
 ├── 📁 docs/                    ← DOCUMENTAÇÃO ESTRATÉGICA
 │   ├── INDEX.md                ✨ COMECE AQUI
@@ -110,8 +110,8 @@ etc.
 
 ## 📋 Checklist de Verificação
 
-- ✅ Todos 8 arquivos de documentação em `/docs`
-- ✅ Links entre documentos funcionando
+- ✅ Documentação reorganizada em `/docs` (snapshot histórico; o diretório hoje contém mais arquivos, `adr/` e `agents/`)
+- ✅ Links entre documentos corrigidos para caminhos relativos
 - ✅ Raiz do projeto limpa
 - ✅ Entry point claro (INDEX.md)
 - ✅ Estrutura profissional
@@ -120,22 +120,18 @@ etc.
 
 ---
 
-## 🎁 Bônus
+## 📚 Documentação Atual
 
-### Arquivo de Informação
-Existe um arquivo `.STRUCTURE_INFO.txt` na raiz com resumo da estrutura.
-
-### Arquivo de Referência
-`REORGANIZATION.md` documenta em detalhes antes vs depois.
+Para informações operacionais atualizadas, consulte [`../AGENTS.md`](../AGENTS.md) e [`../README.md`](../README.md).
 
 ---
 
 ## 💡 Próximas Etapas Recomendadas
 
-1. **Você:** Abra [`docs/INDEX.md`](docs/INDEX.md)
-2. **Agentes de AI:** Leiam [`docs/.instructions.md`](docs/.instructions.md)
-3. **Developers:** Estudem [`docs/PROJECT_ANALYSIS.md`](docs/PROJECT_ANALYSIS.md)
-4. **Todos:** Usem [`docs/QUICK_REFERENCE.md`](docs/QUICK_REFERENCE.md) durante desenvolvimento
+1. **Você:** Abra [`INDEX.md`](INDEX.md)
+2. **Agentes de AI:** Leiam [`../AGENTS.md`](../AGENTS.md) e [`.instructions.md`](.instructions.md)
+3. **Developers:** Estudem [`PROJECT_ANALYSIS.md`](PROJECT_ANALYSIS.md)
+4. **Todos:** Usem [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) durante desenvolvimento
 
 ---
 
@@ -184,4 +180,4 @@ Esta reorganização demonstra:
 **Versão:** 1.0  
 **Status:** ✅ Complete & Ready  
 
-👉 **Próximo passo:** Abra [`docs/INDEX.md`](docs/INDEX.md)
+👉 **Próximo passo:** Abra [`INDEX.md`](INDEX.md)

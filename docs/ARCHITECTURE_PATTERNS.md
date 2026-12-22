@@ -15,7 +15,7 @@
 │              REDUX STORE (State)                    │
 │      ┌──────────────────────────────────────┐       │
 │      │ country: {                           │       │
-│      │   country: string | []               │       │
+│      │   country: string // 'Brazil'         │       │
 │      │ }                                    │       │
 │      └──────────────────────────────────────┘       │
 └──────────────────────┬──────────────────────────────┘
@@ -34,8 +34,8 @@
                        │
                        ↓
 ┌─────────────────────────────────────────────────────┐
-│         EXTERNAL API (REST Countries)               │
-│     (https://restcountries.com/v3.1)               │
+│         EXTERNAL API (countries.dev)                │
+│     (https://countries.dev/)                       │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -44,9 +44,9 @@
 ```
 App (Root)
 ├── Provider (Redux)
-├── QueryClientProvider (React Query)
+├── QueryClientProvider (TanStack Query v5)
 └── [Shadow DOM Container]
-    ├── ListCountries (Select Component)
+    ├── ListCountries (CountryAutocomplete)
     │   ├── Loading
     │   ├── Error
     │   └── <select>
@@ -95,13 +95,13 @@ toRequestOne / toRequestAll
     ↓
 api.get() [Axios Instance]
     ↓
-REST Countries API
+countries.dev
     ↓
 Response / Error
     ↓
-Transform Data
+normalizeCountryResponse + TanStack Query cache
     ↓
-dispatch(setData) or setState
+Redux update(country) or component state
     ↓
 Component Re-render
 ```
@@ -230,7 +230,7 @@ const sortCountries = (countries: Country[], sortBy: string, order: string) => {
 4. Update `ListCountries` with filter UI
 5. Add tests for filter logic
 
-**API Endpoints:**
+**API Endpoints (ideia de roadmap; `countries.dev` hoje só expõe `/countries`, `/countries/alpha/{cca3}` e `/countries/name/{name}` — filtros podem ser feitos localmente sobre os dados normalizados):**
 - `/region/{region}` - Countries by region
 - `/subregion/{subregion}` - Countries by subregion
 - `/capital/{capital}` - Countries by capital
@@ -510,9 +510,9 @@ src/
 
 ### Before Merging
 
-- [ ] TypeScript passes (`tsc --noEmit`)
-- [ ] ESLint passes (`yarn lint` if configured)
-- [ ] Tests pass with >80% coverage (`yarn test`)
+- [ ] TypeScript passes (`npx tsc --noEmit`)
+- [ ] `yarn stylelint` passes (no `yarn lint` script)
+- [ ] `yarn test` passes (coverage enabled)
 - [ ] No console errors/warnings
 - [ ] Performance acceptable
 - [ ] Accessibility audit passed
@@ -590,5 +590,5 @@ src/
 ---
 
 **Last Updated:** May 8, 2026  
-**Applicable Version:** 1.3.0+  
+**Applicable Version:** 2.1.0+
 **Review Frequency:** Quarterly
