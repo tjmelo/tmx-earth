@@ -166,15 +166,15 @@ const [first, ...rest] = array
 #### JSDoc for Public Functions
 ```typescript
 /**
- * Fetches all countries from REST Countries API
- * @returns Promise containing countries array and HTTP status
+ * Fetches all countries from countries.dev and normalizes the response
+ * @returns Promise containing normalized Country[] and HTTP status
  * @throws AxiosError if API request fails
  * @example
  * const { data, status } = await toRequestAll()
  */
 export const toRequestAll = async () => {
-  const { data, status } = await api.get('/all')
-  return { data, status }
+  const { data, status } = await api.get('/countries')
+  return { data: normalizeCountryResponse(data), status }
 }
 ```
 
@@ -335,7 +335,7 @@ export default NewFeature
 
 #### Step 5: Create Tests
 ```typescript
-// src/components/NewFeature/__tests__/NewFeature.spec.tsx
+// src/components/___tests__/NewFeature.spec.tsx
 import { render, screen, waitFor } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import store from '../../../store/store'
@@ -473,10 +473,10 @@ export const ListCountries: React.FC<ListCountriesProps> = ({
 | Selected Country | Redux | Shared across multiple components |
 | Form Input | useState | Local to component |
 | Modal Open/Close | useState | Component-specific |
-| API Response | Redux | Used by multiple features |
+| API Response | TanStack Query (`useQuery`) | Server/cache state, not Redux |
 | Dropdown Open State | useState | Temporary UI state |
-| User Authentication | Redux | Global app state |
-| Theme | Redux | Persistent across routes |
+| User Authentication | Redux (when needed) | Global app state |
+| Theme | `useAppearancePreference` + `appearanceStorage` | Persisted in storage, not Redux |
 | Sort Order | Local | Component feature |
 
 ### Redux Action Naming
@@ -512,7 +512,7 @@ const country = useSelector(selectCountry)
 import axios from 'axios'
 
 export const api = axios.create({
-  baseURL: 'https://restcountries.com/v3.1',
+  baseURL: 'https://countries.dev/',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -534,20 +534,23 @@ api.interceptors.response.use(
 // src/service/countries.ts
 import { api } from '../model/api'
 
-// Public API
+// Public API (atual: src/service/request.ts)
 export const toRequestAll = async () => {
-  const { data, status } = await api.get('/all')
-  return { data, status }
+  const { data, status } = await api.get('/countries')
+  return { data: normalizeCountryResponse(data), status }
 }
 
-export const toRequestOne = (country: string) => {
-  return api.get(`/name/${country}?fullText=true`)
+export const toRequestOne = async (country: string) => {
+  const isCca3 = /^[A-Za-z]{3}$/.test(country)
+  const path = isCca3 ? `/countries/alpha/${country}` : `/countries/name/${country}`
+  const { data, status } = await api.get(path)
+  return { data: normalizeCountryResponse(data), status }
 }
 
-// Private helper (if needed)
-const transformCountryData = (raw: any) => {
-  // Data transformation logic
-  return raw
+// Normalização defensiva (atual: normalizeCountry / normalizeCountryResponse)
+const normalizeCountryResponse = (raw: unknown) => {
+  // Converte payloads incompletos em Country[] com fallbacks seguros
+  return Array.isArray(raw) ? raw : raw ? [raw] : []
 }
 ```
 
@@ -577,19 +580,16 @@ try {
 }
 ```
 
-### Data Caching
+### Data Caching (TanStack Query v5)
 ```typescript
-// Use React Query for automatic caching
-const { data, isLoading, error } = useQuery(
-  'countries', // Query key
-  toRequestAll, // Query function
-  {
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    cacheTime: 1000 * 60 * 10, // 10 minutes
-    retry: 3,
-    retryDelay: attempt => Math.min(1000 * 2 ** attempt, 30000),
-  }
-)
+// Padrão atual: objeto de opções, sem cacheTime (renomeado para gcTime no v5)
+import { useQuery } from '@tanstack/react-query'
+import { toRequestAll } from '../service/request'
+
+const { data, isPending, isError, error } = useQuery({
+  queryKey: ['requestAll'],
+  queryFn: toRequestAll,
+})
 ```
 
 ---
@@ -866,8 +866,8 @@ Guidelines for contributions
 /**
  * ListCountries Component
  * 
- * Displays a dropdown select of all available countries.
- * Fetches data from REST Countries API and dispatches
+ * Displays a CountryAutocomplete of all available countries.
+ * Fetches data from countries.dev and dispatches
  * selected country to Redux store.
  * 
  * @component
@@ -933,4 +933,4 @@ When stuck:
 
 **Version:** 1.0  
 **Last Updated:** May 8, 2026  
-**Applicable to:** TMX Earth v1.3.0+
+**Applicable to:** TMX Earth v2.1.0+

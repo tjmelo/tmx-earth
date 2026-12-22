@@ -2,12 +2,12 @@
 
 ## 📋 Resumo Executivo
 
-**TMX Earth** é uma aplicação web full-stack Frontend construída em **React 18 + TypeScript** que permite pesquisar e visualizar informações detalhadas sobre países do mundo utilizando a API REST Countries.
+**TMX Earth** é uma aplicação web Frontend construída em **React 19 + TypeScript** que permite pesquisar e visualizar informações detalhadas sobre países do mundo utilizando a API `countries.dev` (com normalização defensiva para payloads incompletos).
 
-- **Versão:** 1.3.0
+- **Versão:** 2.1.0
 - **Tipo:** Single Page Application (SPA) com Module Federation
-- **Stack Principal:** React 18, Redux Toolkit, TypeScript, Webpack 5
-- **APIs Externas:** [REST Countries v3.1](https://restcountries.com/)
+- **Stack Principal:** React 19, Redux Toolkit, TanStack Query v5, TypeScript, Webpack 5
+- **APIs Externas:** [`countries.dev`](https://countries.dev/) (migrada de REST Countries v3.1; o contrato de campos é mantido por compatibilidade)
 
 ---
 
@@ -18,26 +18,27 @@
 ```
 ┌─────────────────────────────────────┐
 │     UI Components (React)           │
-│  ├─ ListCountries (Select)          │
+│  ├─ ListCountries (Autocomplete)    │
 │  ├─ InfoCountries (Details)         │
 │  └─ Mount Components (Data Display) │
 └────────────┬────────────────────────┘
              ↓
 ┌─────────────────────────────────────┐
-│   State Management (Redux Toolkit)  │
-│  └─ Country Slice (country state)   │
+│  Redux Toolkit (selected country)   │
+│  TanStack Query v5 (remote data)    │
 └────────────┬────────────────────────┘
              ↓
 ┌─────────────────────────────────────┐
 │   API Integration Layer             │
 │  ├─ Request Service (toRequestAll)  │
 │  ├─ Request Service (toRequestOne)  │
+│  ├─ normalizeCountry* (defensive)   │
 │  └─ Axios Instance (api client)     │
 └────────────┬────────────────────────┘
              ↓
 ┌─────────────────────────────────────┐
-│  REST Countries API (External)      │
-│  https://restcountries.com/v3.1     │
+│  countries.dev (External API)       │
+│  https://countries.dev/             │
 └─────────────────────────────────────┘
 ```
 
@@ -118,13 +119,13 @@ Rendering da informação do país
 ```
 App monta
     ↓
-ListCountries.tsx executa useQuery('requestAll', toRequestAll)
+ListCountries.tsx executa useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })
     ↓
-toRequestAll() faz GET /all da API
+toRequestAll() faz GET /countries e normaliza a resposta
     ↓
 Dados ordenados alfabeticamente
     ↓
-<select> preenchido com opções
+CountryAutocomplete preenchido com opções
 ```
 
 ---
@@ -132,14 +133,14 @@ Dados ordenados alfabeticamente
 ## 🛠️ Componentes Principais
 
 ### ListCountries.tsx
-- **Responsabilidade:** Listar todos os países em um dropdown
-- **Estados:** isError, loading (via React Query)
-- **Ações:** Dispatch update() ao selecionar país
-- **Dados:** Via `useQuery('requestAll', toRequestAll)`
+- **Responsabilidade:** Listar e filtrar todos os países via `CountryAutocomplete`
+- **Estados:** isError, isPending (via TanStack Query v5)
+- **Ações:** Dispatch `update()` ao selecionar país
+- **Dados:** Via `useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })`
 
 ```typescript
-const { data, isError } = useQuery('requestAll', toRequestAll)
-const countries = alphabeticalOrderData(data?.data ?? [])
+const { data, isError, isPending } = useQuery({ queryKey: ['requestAll'], queryFn: toRequestAll })
+const countries = alphabeticalOrderData((data as { data?: Country[] } | undefined)?.data ?? [])
 ```
 
 ### InfoCountries.tsx
@@ -170,13 +171,13 @@ const country = useSelector((state: ICountry) => state.country.country)
 
 ### Country Slice
 ```typescript
-// state.country = { country: [] | string }
-// Initial: { country: [] }
-// Action: update(payload) → { country: payload }
+// state.country = { country: string }
+// Initial: { country: 'Brazil' }
+// Action: update(payload: string) → { country: payload }
 ```
 
 **Mutações Disponíveis:**
-- `update(value: string | [])` - Atualiza o país selecionado
+- `update(value: string)` - Atualiza o país selecionado
 
 **Seleção de State:**
 ```typescript
@@ -185,32 +186,35 @@ const country = useSelector((state: ICountry) => state.country.country)
 
 ---
 
-## 🌐 Integração com API REST Countries
+## 🌐 Integração com API `countries.dev`
 
 ### Endpoints Utilizados
 
 | Método | Endpoint | Uso |
 |--------|----------|-----|
-| GET | `/all` | Lista todos os países |
-| GET | `/name/{country}?fullText=true` | Busca país específico |
+| GET | `/countries` | Lista todos os países |
+| GET | `/countries/alpha/{cca3}` | Busca por código ISO de 3 letras |
+| GET | `/countries/name/{country}` | Busca país por nome |
 
 ### Axios Configuration
 ```typescript
 // src/model/api.ts
-baseURL: 'https://restcountries.com/v3.1'
+baseURL: 'https://countries.dev/'
 timeout: 10000 (10 segundos)
 ```
 
 ### Request Services
 
+Ambos os serviços normalizam a resposta com `normalizeCountryResponse` (campos ausentes recebem `'Unavailable'`, `''`, `{}` ou `[]`):
+
 **toRequestAll()** - Retorna todos os países
 ```typescript
-{ data: CountryArray[], status: number }
+Promise<{ data: Country[], status: number }>
 ```
 
-**toRequestOne(country: string)** - Retorna país específico
+**toRequestOne(country: string)** - Retorna país(es) específico(s)
 ```typescript
-Promise<AxiosResponse<CountryArray[], Element>>
+Promise<{ data: Country[], status: number }>
 ```
 
 ---
@@ -301,50 +305,55 @@ src/components/___tests__/
 - **Development:** Webpack Dev Server (Hot Module Replacement)
 - **Production:** Minified bundle com code splitting
 
-### Deployment
+### Deployment & Release
 - **Plataforma:** GitHub Pages
-- **Branch:** gh-pages
 - **Homepage:** https://tjmelo.github.io/tmx-earth
+- **Gatilho:** manual — `yarn deploy` (`gh workflow run deploy.yml --ref main`) ou **Actions → Deploy → Run workflow**; merge em `main` não dispara deploy
+- **Workflow `Deploy`:** `yarn stylelint` → `yarn test` → `yarn build` → publica `build/` via `peaceiris/actions-gh-pages` → `semantic-release` na branch `release/next` (PR de release auto-merge para `main` protegida, tag `vX.Y.Z` e GitHub Release) → publica imagens Docker `tmwd/tmx-earth` e `ghcr.io/tjmelo/tmx-earth`
 
 **Deploy Script:**
 ```bash
-yarn predeploy  # yarn build
-yarn deploy     # gh-pages -d build
+yarn build      # build local de produção (opcional)
+yarn serve      # preview local em http://localhost:3000
+yarn deploy     # dispara o workflow Deploy no GitHub Actions
 ```
+
+Consulte a seção **[📦 Build & Deploy](../README.md#build-deploy)** e **[🔄 Feature-to-Release Workflow](../README.md#feature-release)** do README para o passo a passo completo.
 
 ---
 
 ## 📚 Dependencies & Tools
 
 ### Frontend Framework
-- **React 18.3.1** - UI library
-- **React-DOM 18.3.1** - React rendering
-- **React-Query 3.39.3** - Server state management
+- **React 19.3.1** - UI library
+- **React-DOM 19.3.1** - React rendering
+- **@tanstack/react-query 5.108.9** - Server state management
 - **React-Redux 9.1.1** - Redux bindings
 
 ### State Management
 - **@reduxjs/toolkit 2.2.3** - Redux utilities
-- **Redux** - State container
+- **Redux** - State container (apenas país selecionado)
 
 ### Styling
-- **Bootstrap 5.3.3** - CSS framework
-- **SCSS/SASS** - CSS preprocessing
-- **@emotion (React, Styled)** - CSS-in-JS
-- **@mui/material 6.0.2** - Material UI components
+- **Bootstrap 5.3.3** - CSS via CDN dentro do Shadow DOM
+- **SCSS/SASS** - CSS preprocessing (`global.scss`, `components.module.scss`)
+- **`@emotion/css` 11.13.5** - CSS-in-JS
+- **`shadowStyles.ts`** - tema M3-like injetado no Shadow DOM (sem `@mui/material`)
 
 ### HTTP Client
 - **Axios 1.6.8** - HTTP requests
 
 ### Build & Dev Tools
-- **Webpack 5.97.1** - Bundler
-- **Webpack-dev-server 5.2.0** - Dev server
-- **TypeScript 5.4.5** - Type checking
+- **Webpack 5.97.1** - Bundler (+ Module Federation `./TmxEarth`)
+- **Webpack-dev-server 5.2.0** - Dev server (porta 3000)
+- **TypeScript 5.4.5** - Type checking (`strict: true`)
 - **Babel 7.26.7** - JavaScript transpiler
 
 ### Testing & Quality
-- **@testing-library/react 15.0.5** - Component testing
-- **Jest 29.5.12** - Test runner
+- **@testing-library/react 16.3.3** - Component testing
+- **Jest** via `react-scripts 5.0.1` - Test runner (com coverage)
 - **Stylelint 16.4.0** - CSS linter
+- **semantic-release 24.2.9** - Versionamento e releases
 
 ---
 
@@ -365,7 +374,7 @@ yarn deploy     # gh-pages -d build
 
 ## 🚀 Performance Considerations
 
-1. **React Query Caching** - Dados de países cacheados
+1. **TanStack Query Caching** - Dados de países cacheados
 2. **Code Splitting** - Module Federation ready
 3. **Lazy Loading** - Suspense boundaries (Loading fallback)
 4. **Shadow DOM** - Encapsulamento de estilos (sem CSS bleeding)
@@ -375,7 +384,7 @@ yarn deploy     # gh-pages -d build
 
 ## 🔐 Security Notes
 
-- **API External:** REST Countries é pública, sem auth necessária
+- **API External:** `countries.dev` é pública, sem auth necessária
 - **Timeout:** 10s em requisições Axios
 - **CORS:** Configurado para origin da API
 - **Input:** Validação de country name em toRequestOne
@@ -409,12 +418,12 @@ import { ICommonName } from '../interfaces'
 
 | Métrica | Valor |
 |---------|-------|
-| React Version | 18.3.1 |
+| React Version | 19.3.1 |
 | TypeScript Version | 5.4.5 |
-| Total Componentes | 8 principais |
+| TanStack Query Version | 5.108.9 |
 | Redux Slices | 1 (country) |
-| API Endpoints | 2 |
-| Test Files | 4 suites |
+| API Endpoints | 3 (`/countries`, `/countries/alpha/{cca3}`, `/countries/name/{name}`) |
+| Test Files | 8 suítes |
 | Lines of Source Code | ~500 (est.) |
 
 ---
@@ -424,6 +433,6 @@ import { ICommonName } from '../interfaces'
 1. **Novos Reducers Redux** - Adicionar em `feature/` e registrar em store
 2. **Novos Componentes** - Seguir padrão em `components/`
 3. **Novos Endpoints API** - Expandir `service/request.ts`
-4. **Novos Styles** - Usar `components.module.scss` ou `global.scss`
+4. **Novos Styles** - Usar `shadowStyles.ts` (Shadow DOM), `components.module.scss` ou `global.scss`
 5. **Module Federation** - Webpack já preparado para micro-frontends
 6. **Testes** - Adicionar .spec.tsx no `___tests__/` correspondente

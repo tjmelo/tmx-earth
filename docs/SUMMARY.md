@@ -17,7 +17,7 @@ Você agora tem uma **documentação estratégica completa** com 6 documentos pr
 ├─ Fluxo de dados detalhado
 ├─ Componentes e responsabilidades
 ├─ Redux state management
-├─ Integração REST Countries API
+├─ Integração com API `countries.dev` (normalização defensiva)
 ├─ Data models e tipos
 ├─ Build & deployment
 ├─ Dependencies & tools
@@ -432,7 +432,7 @@ Você agora tem uma **documentação estratégica profissional** que permite:
 
 **Criado:** May 8, 2026  
 **Versão:** 1.0  
-**Para:** TMX Earth v1.3.0  
+**Para:** TMX Earth v2.1.0
 **Próxima Review:** Setembro 2026
 
 🚀 **Agora é hora de construir!**

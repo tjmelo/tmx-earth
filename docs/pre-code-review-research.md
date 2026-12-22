@@ -6,6 +6,10 @@
 
 **Decision update (2026-12-20):** the user chose to proceed with CodeQL after this research was written. CodeQL remains excluded from the *OSS* shortlist below (free for public repositories, but not OSS-licensed; only its queries are open source). It is now added as an advisory code-scanning layer via `.github/workflows/codeql.yml`, not as a replacement for the OSS tooling discussed here. Sources: [CodeQL CLI docs](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli), [GitHub Advanced Security billing](https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security); checked 2026-12-20.
 
+## Current CI context (updated 2026-12-22)
+
+This is a dated research/recommendation document. For the actual current workflows, see [`../README.md#testing`](../README.md#testing), [`../README.md#build-deploy`](../README.md#build-deploy), and [`.github/workflows/`](../.github/workflows/): `checkout-ci.yml` runs on `push` only (stylelint + test, no `yarn build`), `codeql.yml` runs on `push`/`pull_request` to `main` plus a weekly schedule, docker image workflows are manual `workflow_dispatch`, and `deploy.yml` runs on `workflow_dispatch` or `v*` tags (stylelint, test, build, GitHub Pages, `semantic-release`, Docker publishing).
+
 ## Decision
 
 Adopt an **OSS-only, layered, advisory-first** strategy:
